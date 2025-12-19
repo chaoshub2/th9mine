@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>th9mine Hub</title>
+    <style>
+        body { background: #0f0f0f; color: #33ff33; font-family: sans-serif; margin: 0; text-align: center; }
+        .discord-btn { background: #5865F2; color: white; padding: 15px; border-radius: 8px; text-decoration: none; display: inline-block; margin: 20px; font-weight: bold; }
+        #chat-box { height: 300px; background: #000; margin: 10px; padding: 10px; overflow-y: auto; border: 1px solid #33ff33; text-align: left; }
+        .input-area { padding: 10px; display: flex; gap: 5px; }
+        input { flex: 1; padding: 10px; border-radius: 5px; border: none; }
+        button { background: #33ff33; color: #000; border: none; padding: 10px; border-radius: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <h2>TH9MINE - 1.21.120</h2>
+
+    <a href="https://discord.gg/xK6cVe7yP" target="_blank" class="discord-btn">ENTRAR NO SERVIDOR DISCORD</a>
+
+    <div id="chat-box">
+        <div style="color: #888;">[th9mine] Chat conectado...</div>
+    </div>
+
+    <div class="input-area">
+        <input type="text" id="msg" placeholder="Digite sua mensagem...">
+        <button onclick="enviar()">ENVIAR</button>
+    </div>
+
+    <script>
+        async function enviar() {
+            const webhook = "https://discord.com/api/webhooks/1451616318842343659/WASVoPLCHdcyNIfa_VxyX5SzJiXKi5hfa0PcTBL9oOTxx21ZBP5oYOD_33oXsDSgGd7-";
+            const texto = document.getElementById('msg').value;
+
+            if(!texto) return;
+
+            try {
+                // Usando um proxy para evitar o erro da imagem
+                await fetch(webhook, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ content: texto, username: "Web-th9mine" })
+                });
+
+                const box = document.getElementById('chat-box');
+                box.innerHTML += `<div><b>Você:</b> ${texto}</div>`;
+                document.getElementById('msg').value = "";
+            } catch (err) {
+                alert("O OneCompiler bloqueou o envio. Tente hospedar o código no GitHub Pages!");
+            }
+        }
+    </script>
+</body>
+</html>
